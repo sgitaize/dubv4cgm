@@ -110,7 +110,8 @@ var cgm = require('./cgm')({
   name: 'dubv4cgm',
   settings: function() {
     return {
-      source: String(setting('CgmSourceSel', 'nightscout')) === 'ipumpmini' ? 'ipumpmini' : 'nightscout',
+      source: ['ipumpmini', 'plugin'].indexOf(String(setting('CgmSourceSel', 'nightscout'))) >= 0 ?
+              String(setting('CgmSourceSel')) : 'nightscout',
       nsUrl: nsUrl(), nsToken: String(setting('NsToken', '')).trim(),
       ompUrl: String(setting('OmpUrl', 'http://127.0.0.1:17580')).trim(), ompFallback: isOn(setting('OmpFallback', '0')),
       sensorMin: sensorMin(), sync: true, manualMin: sensorMin()
@@ -193,7 +194,7 @@ Pebble.addEventListener('appmessage', function(e) {
 Pebble.addEventListener('showConfiguration', function() {
   // Settings travel in the URL fragment: the token never reaches the server
   var stored = localStorage.getItem(SETTINGS_STORAGE_KEY) || '{}';
-  Pebble.openURL(CONFIG_URL + '#config=' + encodeURIComponent(stored));
+  Pebble.openURL(CONFIG_URL + '#config=' + encodeURIComponent(stored) + '&plugins=1');
 });
 
 Pebble.addEventListener('webviewclosed', function(e) {

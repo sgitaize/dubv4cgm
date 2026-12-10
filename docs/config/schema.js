@@ -139,8 +139,9 @@
       items: [
         { type: 'heading', defaultValue: 'Nightscout CGM' },
         { type: 'select', messageKey: 'CgmSourceSel', label: 'Data source', defaultValue: 'nightscout',
-          options: [ { label: 'Nightscout', value: 'nightscout' }, { label: 'iPump-mini (local, this iPhone)', value: 'ipumpmini' } ],
-          description: 'iPump-mini reads a MiniMed 780G directly on the iPhone, no internet needed. With iPump-mini the Nightscout fields below are only used as fallback.' },
+          options: [ { label: 'Nightscout', value: 'nightscout' }, { label: 'iPump-mini (local, this iPhone)', value: 'ipumpmini' },
+                     { label: 'CGM plugin (Pebble app 2.0+)', value: 'plugin' } ],
+          description: 'iPump-mini reads a MiniMed 780G directly on the iPhone, no internet needed. With iPump-mini the Nightscout fields below are only used as fallback. CGM plugin: reads health/glucose from an installed Pebble plugin (e.g. the CGM plugin from the Pebble store); the fields below are then set up in the plugin.' },
         { type: 'input', messageKey: 'OmpUrl', label: 'iPump-mini server', defaultValue: 'http://127.0.0.1:17580',
           attributes: { placeholder: 'http://127.0.0.1:17580', type: 'url', autocapitalize: 'off', autocorrect: 'off' } },
         { type: 'toggle', messageKey: 'OmpFallback', label: 'Nightscout as fallback (iPump-mini)', defaultValue: false,
