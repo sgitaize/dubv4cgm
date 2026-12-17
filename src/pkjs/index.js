@@ -101,9 +101,8 @@ function sendBgStatus(status, extra) {
 
 // ── CGM data source: shared library pebble-cgm ─────────────────────────────
 function nsUrl() {
-  var url = String(setting('NsUrl', '')).trim();
-  if (url.length >= 4 && !/^https?:\/\//i.test(url)) url = 'https://' + url;
-  return url;
+  // No scheme added here: pebble-cgm uses http:// for local servers (Juggluco, xDrip+), else https://
+  return String(setting('NsUrl', '')).trim();
 }
 
 var cgm = require('./cgm')({

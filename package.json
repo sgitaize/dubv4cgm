@@ -1,7 +1,7 @@
 {
   "name": "dubv4cgm",
   "author": "sgitaize",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "keywords": [
     "pebble-app"
   ],
@@ -239,7 +239,7 @@
       },
       {
         "name": "LocalNetwork",
-        "reason": "To read glucose values from the iPump-mini app on this phone"
+        "reason": "To read glucose values from a server on this phone: iPump-mini, Juggluco or xDrip+"
       },
       {
         "name": "Location",
