@@ -17,6 +17,10 @@
   .row:last-child { border-bottom: 0; }
   .row > label:first-child { flex: 1; }
   .desc { font-size: 12px; color: #bbb; padding: 0 0 6px; }
+  .plugin-value { padding: 0 0 8px 14px; border-bottom: 1px solid #5a5a5a; }
+  .plugin-value .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
+  .plugin-value .hint { font-size: 12px; color: #bbb; margin: 4px 0; }
+  .plugin-value select, .plugin-value input { max-width: 60%; }
   .text { font-size: 13px; color: #ccc; padding: 6px 0; }
   .text a { color: #ff8a50; }
   select, input[type=text], input[type=url], input[type=number] { background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 8px; font-size: 15px; max-width: 60%; }
@@ -56,6 +60,7 @@
 <div id="palette"><div class="grid"></div></div>
 <script src="preview.js"></script>
 <script src="i18n.js"></script>
+<script src="plugin-fields.js"></script>
 <script>
 (function() {
   'use strict';
@@ -69,6 +74,13 @@
     var m = /[?&]return_to=([^&]*)/.exec(location.search);
     return m ? decodeURIComponent(m[1]) : 'pebblejs://close#';
   }
+  // Installed plugins (from 1.5.0 on); null = older version, no plugin values offered
+  function readSources() {
+    var m = /[#&]sources=([^&?]*)/.exec(location.hash);
+    if (!m || !window.PluginFields) return null;
+    try { return JSON.parse(decodeURIComponent(m[1])) || []; } catch (e) { return []; }
+  }
+  var sources = readSources();
   var saved = readConfig();
   // Language: stored setting, otherwise the phone's language
   if (saved.Language === undefined) saved.Language = /^de/i.test(navigator.language || '') ? '1' : '0';
@@ -171,12 +183,25 @@
         break;
       case 'select':
         input = h('select');
-        cfg.options.forEach(function(o) { input.appendChild(h('option', { value: o.value, text: T(o.label) })); });
+        cfg.options.forEach(function(o) { if (!o.plugin || sources) input.appendChild(h('option', { value: o.value, text: T(o.label) })); });
         input.value = String(initial(cfg));
         row = h('div', { 'class': 'row' }, [h('label', { text: T(cfg.label) }), input]);
         it.get = function() { return input.value; };
         it.set = function(v) { input.value = String(v); };
         input.onchange = function() { changed(it); };
+        break;
+      case 'pluginvalue':
+        // picker for the slot select above, shown while that is set to "Plugin value"
+        if (!sources) return;
+        row = h('div', { 'class': 'plugin-value' });
+        var picker = PluginFields.create(row, sources, { lang: String(saved.Language) === '1' ? 'de' : 'en' });
+        row.style.marginTop = '0';
+        picker.set(initial(cfg));
+        it.get = picker.get;
+        it.set = picker.set;
+        var slot = byKey[cfg.slot], show = function() { row.style.display = slot.get() === cfg.slotValue ? '' : 'none'; };
+        listeners.push(function(c) { if (c === slot) show(); });
+        show();
         break;
       case 'input':
         var at = cfg.attributes || {};

@@ -110,7 +110,8 @@
             { label: 'Weather', value: '4' },
             { label: 'Steps', value: '5' },
             { label: 'Heart rate', value: '6' },
-            { label: 'Battery', value: '7' }
+            { label: 'Battery', value: '7' },
+            { label: 'Plugin value …', value: '8', plugin: true }
           ];
 
   var timeSel = timeOptions.map(function(t) { return { label: t, value: t }; });
@@ -161,11 +162,17 @@
       items: [
         { type: 'heading', defaultValue: 'Complications' },
         { type: 'select', messageKey: 'SlotMain', label: 'Panel top row', defaultValue: '0',
-          options: [ { label: 'CGM', value: '0' }, { label: 'Steps / sleep (original)', value: '1' } ] },
+          options: [ { label: 'CGM', value: '0' }, { label: 'Steps / sleep (original)', value: '1' },
+                     { label: 'Plugin value …', value: '2', plugin: true } ] },
+        { type: 'pluginvalue', messageKey: 'PluginMain', slot: 'SlotMain', slotValue: '2' },
         { type: 'select', messageKey: 'SlotTL', label: 'Top left (LIGHT)', defaultValue: '0', options: slotOptions },
+        { type: 'pluginvalue', messageKey: 'PluginTL', slot: 'SlotTL', slotValue: '8' },
         { type: 'select', messageKey: 'SlotTR', label: 'Top right (PREV)', defaultValue: '4', options: slotOptions },
+        { type: 'pluginvalue', messageKey: 'PluginTR', slot: 'SlotTR', slotValue: '8' },
         { type: 'select', messageKey: 'SlotBL', label: 'Bottom left', defaultValue: '3', options: slotOptions },
+        { type: 'pluginvalue', messageKey: 'PluginBL', slot: 'SlotBL', slotValue: '8' },
         { type: 'select', messageKey: 'SlotBR', label: 'Bottom right (NEXT)', defaultValue: '5', options: slotOptions },
+        { type: 'pluginvalue', messageKey: 'PluginBR', slot: 'SlotBR', slotValue: '8' },
         { type: 'select', messageKey: 'WeatherUnits', label: 'Temperature', defaultValue: '0',
           options: [ { label: '°C', value: '0' }, { label: '°F', value: '1' } ] },
         { type: 'text', defaultValue: 'Left-handed mode swaps the corners. Keep the two labels of a row short enough to fit next to each other. Weather: Open-Meteo, needs location access for the Pebble app.' }
