@@ -32,6 +32,7 @@ window.DUB_I18N = {
     // complications
     'Complications': 'Komplikationen',
     'Panel top row': 'Obere Zeile im Feld',
+    'Plugin value …': 'Plugin-Wert …',
     'Steps / sleep (original)': 'Schritte / Schlaf (Original)',
     'Top left (LIGHT)': 'Oben links (LIGHT)',
     'Top right (PREV)': 'Oben rechts (PREV)',

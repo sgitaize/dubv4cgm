@@ -1,7 +1,7 @@
 {
   "name": "dubv4cgm",
   "author": "sgitaize",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "keywords": [
     "pebble-app"
   ],
@@ -134,7 +134,8 @@
       "RequestBg",
       "CgmSource",
       "CgmWakeNext",
-      "CgmWakeInterval"
+      "CgmWakeInterval",
+      "PluginFields"
     ],
     "resources": {
       "media": [
@@ -244,6 +245,36 @@
       {
         "name": "Location",
         "reason": "For the weather at your location"
+      },
+      {
+        "name": "Calendar",
+        "reason": "To show appointments from calendar plugins",
+        "required": false
+      },
+      {
+        "name": "ReadMusic",
+        "reason": "To show the current track",
+        "required": false
+      },
+      {
+        "name": "ReadGlucose",
+        "reason": "To show glucose and loop values from the Pebblescout plugin",
+        "required": false
+      },
+      {
+        "name": "ReadSleepStats",
+        "reason": "To show sleep therapy values from the ResMed plugin",
+        "required": false
+      },
+      {
+        "name": "ReadHome",
+        "reason": "To show smart home values from the Hubitat plugin",
+        "required": false
+      },
+      {
+        "name": "HomeRead",
+        "reason": "To show smart home values from the Home Assistant Bridge plugin",
+        "required": false
       }
     ]
   },

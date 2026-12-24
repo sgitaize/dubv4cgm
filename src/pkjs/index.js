@@ -136,6 +136,26 @@ var cgm = require('./cgm')({
   }
 });
 
+// ── Plugin values: shared library pebble-cgm (js/fields.js) ────────────────
+// Line order as in complications.c: panel row 1, then TL, TR, BR, BL
+var FIELD_SLOTS = [['SlotMain', '2', 'PluginMain', 14], ['SlotTL', '8', 'PluginTL', 12], ['SlotTR', '8', 'PluginTR', 12],
+                   ['SlotBR', '8', 'PluginBR', 12], ['SlotBL', '8', 'PluginBL', 12]];
+var fields = require('./fields')({
+  name: 'dubv4cgm',
+  permissions: ['Location', 'Calendar', 'ReadMusic', 'ReadGlucose', 'ReadSleepStats', 'ReadHome', 'HomeRead'],
+  send: function(text) {
+    var msg = {};
+    msg[messageKeys.PluginFields] = text;
+    sendMsg(msg, 'plugin values', 'fields');
+  }
+});
+
+function applyFields() {
+  fields.set(FIELD_SLOTS.map(function(s) {
+    return String(setting(s[0], '0')) === s[1] ? { spec: setting(s[2], ''), max: s[3], latin: true } : null;
+  }));
+}
+
 // ── Weather (Open-Meteo) ─────────────────────────────────────────────────
 function fetchWeather() {
   navigator.geolocation.getCurrentPosition(function(pos) {
@@ -166,6 +186,7 @@ function start() {
   if (!watchReady) return;
   sendSettings();
   cgm.start();
+  applyFields();
   fetchWeather();
   if (weatherTimer) clearInterval(weatherTimer);
   weatherTimer = setInterval(fetchWeather, 30 * 60 * 1000);
@@ -193,7 +214,8 @@ Pebble.addEventListener('appmessage', function(e) {
 Pebble.addEventListener('showConfiguration', function() {
   // Settings travel in the URL fragment: the token never reaches the server
   var stored = localStorage.getItem(SETTINGS_STORAGE_KEY) || '{}';
-  Pebble.openURL(CONFIG_URL + '#config=' + encodeURIComponent(stored) + '&plugins=1');
+  Pebble.openURL(CONFIG_URL + '#config=' + encodeURIComponent(stored) + '&plugins=1' +
+                 '&sources=' + encodeURIComponent(JSON.stringify(fields.catalogue())));
 });
 
 Pebble.addEventListener('webviewclosed', function(e) {

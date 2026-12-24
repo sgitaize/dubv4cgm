@@ -5,6 +5,7 @@
 #include "settings.h"
 #include "helpers.h"
 #include "window.h"
+#include "fields.h"
 
 // dubv4cgm: Nightscout CGM value in panel row 1 (instead of steps) and
 // configurable edge labels (CGM, weather, steps, heart rate, battery).
@@ -128,6 +129,17 @@ static void cgm_layer_update(Layer *layer, GContext *ctx) {
   GFont f_val = fonts_get_system_font(FONT_KEY_GOTHIC_24_BOLD);
   GFont f_small = fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD);
 
+  if (global_settings.SlotMain == 2) {   // plugin value: large if it fits, else small
+    char text[32];
+    fields_text(0, text, sizeof(text));
+    bool fits = graphics_text_layout_get_content_size(text, f_val, GRect(0, 0, 300, 28),
+                    GTextOverflowModeFill, GTextAlignmentLeft).w <= b.size.w;
+    graphics_context_set_text_color(ctx, base);
+    graphics_draw_text(ctx, text, fits ? f_val : f_small, fits ? GRect(0, 0, b.size.w, 28) : GRect(0, 5, b.size.w, 22),
+                       GTextOverflowModeTrailingEllipsis, GTextAlignmentLeft, NULL);
+    return;
+  }
+
   if (!cgm_has_value()) {
     graphics_context_set_text_color(ctx, base);
     graphics_draw_text(ctx, cgm_status_text(), f_small, GRect(0, 5, b.size.w, 22),
@@ -214,6 +226,9 @@ static void slot_text(uint8_t type, uint8_t idx, char *buf, size_t len) {
       break;
     case SLOT_BATTERY:
       snprintf(buf, len, TR("BAT %d%%", "AKKU %d%%"), battery_state_service_peek().charge_percent);
+      break;
+    case SLOT_PLUGIN:
+      fields_text(1 + idx, buf, len);
       break;
     default:
       break;
@@ -329,6 +344,7 @@ bool complications_inbox(DictionaryIterator *iter) {
     data = true;
   }
   if ((t = dict_find(iter, MESSAGE_KEY_WeatherCode))) s_wx_code = (int)t->value->int32;
+  if (fields_handle_inbox(iter, MESSAGE_KEY_PluginFields)) data = true;
   if (data) refresh();
   return data && !dict_find(iter, MESSAGE_KEY_SlotMain);
 }
@@ -358,7 +374,7 @@ void complications_minute_tick(void) {
 }
 
 static void complications_settings_callback(void) {
-  if (cgm_layer) layer_set_hidden(cgm_layer, global_settings.SlotMain != 0);
+  if (cgm_layer) layer_set_hidden(cgm_layer, global_settings.SlotMain == 1);
   refresh();
 }
 
@@ -368,7 +384,7 @@ void complications_init(void) {
   cgm_layer = layer_create(CGM_LAYER);
   layer_set_update_proc(cgm_layer, cgm_layer_update);
   layer_add_child(my_window_layer, cgm_layer);
-  layer_set_hidden(cgm_layer, global_settings.SlotMain != 0);
+  layer_set_hidden(cgm_layer, global_settings.SlotMain == 1);
   s_connected = connection_service_peek_pebble_app_connection();
   read_health();
   update_labels();

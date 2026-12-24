@@ -10,7 +10,8 @@ enum {
   SLOT_WEATHER = 4,  // "18° CLOUDY"
   SLOT_STEPS = 5,    // "3,572 STEPS"
   SLOT_HR = 6,       // "54 BPM"
-  SLOT_BATTERY = 7   // "BAT 80%"
+  SLOT_BATTERY = 7,  // "BAT 80%"
+  SLOT_PLUGIN = 8    // value of a Pebble plugin (fields.h: line 1 + slot)
 };
 
 // CGM status: CgmStatus of the shared library pebble-cgm (OK, NO_DATA, NO_CONN, OLD, NO_APP, NO_URL)

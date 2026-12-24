@@ -59,7 +59,7 @@ typedef struct Settings {
   int8_t ColorBias;
   uint8_t LeftHand;
   // dubv4cgm (appended, see note above)
-  uint8_t SlotMain;      // panel row 1: 0=CGM, 1=steps/sleep (original)
+  uint8_t SlotMain;      // panel row 1: 0=CGM, 1=steps/sleep (original), 2=plugin value
   uint8_t SlotTL;        // edge labels, see complications.h (LIGHT position)
   uint8_t SlotTR;        // PREV position
   uint8_t SlotBR;        // NEXT position
